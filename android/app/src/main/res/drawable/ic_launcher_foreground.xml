@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 内容居中 60%(安全区),中央一个朱砂章 -->
+    <path
+        android:fillColor="#A82920"
+        android:pathData="M32,32 L76,32 L76,76 L32,76 Z" />
+    <!-- 白色"宜"字(用向量近似,实际打包会用系统渲染)-->
+    <group android:translateX="36" android:translateY="42">
+        <path
+            android:fillColor="#EDE1C7"
+            android:pathData="M18,4 L22,4 L22,10 L34,10 L34,14 L2,14 L2,10 L18,10 Z M18,18 L22,18 L22,34 L18,34 Z M4,20 L32,20 L32,24 L4,24 Z M4,28 L32,28 L32,32 L4,32 Z" />
+    </group>
+</vector>

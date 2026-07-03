@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#EDE1C7"/>
+  <rect x="96" y="96" width="320" height="320" rx="10" fill="#A82920"/>
+  <rect x="96" y="96" width="320" height="320" rx="10" fill="url(#g)" opacity="0.35"/>
+  <text x="256" y="342" font-family="'Noto Serif SC','STSong','SimSun',serif" font-size="240" font-weight="500" fill="#EDE1C7" text-anchor="middle">宜</text>
+  <defs>
+    <radialGradient id="g" cx="30%" cy="25%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+</svg>

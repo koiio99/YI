@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">宜</string>
+    <string name="wallpaper_name">宜 · 每日一签</string>
+    <string name="wallpaper_desc">每天一张竖签,悬于锁屏</string>
+</resources>

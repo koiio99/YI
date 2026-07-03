@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- 老纸底 -->
+  <rect width="192" height="192" fill="#EDE1C7"/>
+  <!-- 朱砂方章 -->
+  <rect x="36" y="36" width="120" height="120" rx="4" fill="#A82920"/>
+  <rect x="36" y="36" width="120" height="120" rx="4" fill="url(#g)" opacity="0.35"/>
+  <!-- 白色"宜" 字 -->
+  <text x="96" y="128" font-family="'Noto Serif SC','STSong','SimSun',serif" font-size="90" font-weight="500" fill="#EDE1C7" text-anchor="middle">宜</text>
+  <defs>
+    <radialGradient id="g" cx="30%" cy="25%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+</svg>

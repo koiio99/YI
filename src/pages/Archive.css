@@ -1,0 +1,204 @@
+.archive {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* —— 顶部 —— */
+.archive__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 4px 6px;
+}
+
+.archive__title {
+  font-family: var(--font-hand);
+  font-size: 26px;
+  color: var(--ink);
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  font-weight: 500;
+}
+
+.archive__stats {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.25em;
+}
+
+.archive__dot {
+  color: var(--vermilion);
+}
+
+.archive__intro {
+  text-align: center;
+  margin: 8px 0 26px;
+  padding-left: 0.4em;
+}
+
+/* —— 签墙：网格 —— */
+.archive__wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 16px;
+  padding: 4px 0;
+}
+
+.archive__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  animation: riseIn 0.6s var(--ease-paper) both;
+  transition: transform 0.3s var(--ease-swing);
+}
+
+.archive__slot:hover {
+  transform: translateY(-2px);
+}
+
+.archive__slot-inner {
+  position: relative;
+}
+
+.archive__slot.is-today .talisman__paper {
+  outline-color: var(--vermilion) !important;
+  outline-width: 2px !important;
+}
+
+/* 验签标记：小圆朱砂章 */
+.archive__verify-mark {
+  position: absolute;
+  right: -4px;
+  bottom: 6px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.archive__slot-date {
+  margin-top: 10px;
+  color: var(--ink-faint);
+  font-size: 10px;
+}
+
+/* —— 详情弹层 —— */
+.archive__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(26, 21, 18, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s var(--ease-paper) both;
+  backdrop-filter: blur(2px);
+}
+
+.archive__modal-inner {
+  padding: 24px 20px 28px;
+  max-width: 340px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: riseIn 0.4s var(--ease-paper) both;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.archive__modal-close {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 26px;
+  color: var(--paper);
+  line-height: 1;
+  z-index: 2;
+  opacity: 0.6;
+  transition: opacity 0.3s var(--ease-paper);
+}
+
+.archive__modal-close:hover {
+  opacity: 1;
+}
+
+.archive__modal-verify {
+  margin-top: 24px;
+  text-align: center;
+  padding: 20px 24px;
+  background: var(--paper);
+  background-image:
+    radial-gradient(
+      ellipse at 15% 8%,
+      rgba(105, 85, 55, 0.08) 0%,
+      transparent 45%
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p2'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='8'/><feColorMatrix values='0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0 0.12  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23p2)'/></svg>");
+  background-size: auto, 160px 160px;
+  border: 1px solid var(--paper-edge);
+  outline: 2px solid var(--paper-deep);
+  min-width: 220px;
+}
+
+.archive__modal-vlabel {
+  padding-left: 0.4em;
+  margin-bottom: 12px;
+}
+
+.archive__modal-vrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dotted rgba(184, 176, 164, 0.4);
+}
+
+.archive__modal-vrow:last-of-type {
+  border-bottom: none;
+}
+
+.archive__modal-vlbl {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--vermilion);
+  font-weight: 500;
+  line-height: 1;
+  width: 22px;
+}
+
+.archive__modal-vlbl--ji {
+  color: var(--ink);
+}
+
+.archive__modal-vtxt {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.6;
+  text-align: left;
+  flex: 1;
+}
+
+.archive__modal-vdate {
+  margin-top: 20px;
+  color: var(--ink-whisper);
+}
+
+.archive__modal-empty {
+  text-align: center;
+  margin-top: 24px;
+  padding: 16px 24px;
+  color: var(--paper);
+  letter-spacing: 0.4em;
+  padding-left: calc(24px + 0.4em);
+}

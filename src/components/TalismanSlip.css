@@ -1,0 +1,276 @@
+/* ============================================
+ * TalismanSlip · 竖版签条 v4 · 纯流式布局
+ * 原则:不用 absolute,不硬编码高度,让字体自然撑
+ * ============================================ */
+
+.talisman-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.talisman {
+  position: relative;
+  width: var(--slip-w);
+  transform-origin: 50% -20px;
+  filter: drop-shadow(0 6px 14px rgba(60, 40, 20, 0.20))
+          drop-shadow(0 2px 3px rgba(60, 40, 20, 0.14));
+}
+
+.talisman--drop { animation: slipDown 1.1s var(--ease-swing) both; }
+.talisman--sway {
+  animation: slipDown 1.1s var(--ease-swing) both,
+             slipSway 4.5s ease-in-out 1.1s infinite;
+}
+
+/* —— 挂孔 —— */
+.talisman__holes {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.talisman__hole {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--paper-shadow);
+  box-shadow:
+    inset 0 1px 1.5px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(163, 143, 98, 0.35);
+}
+
+/* —— 纸边 · flex 容器 —— */
+.talisman__paper {
+  background: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 12% 6%, rgba(105, 85, 55, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 88% 94%, rgba(105, 85, 55, 0.14) 0%, transparent 45%),
+    repeating-linear-gradient(88deg, transparent 0, transparent 2px,
+      rgba(105, 85, 55, 0.028) 2px, rgba(105, 85, 55, 0.028) 3px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='1.0' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.28  0 0 0 0 0.20  0 0 0 0 0.12  0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  background-size: auto, auto, auto, 240px 240px;
+  border: 1px solid var(--paper-edge);
+  outline: 3px solid var(--paper-deep);
+  outline-offset: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(163, 143, 98, 0.35),
+    inset 0 0 16px rgba(105, 85, 55, 0.10);
+  display: flex;
+  flex-direction: column;
+  padding: 32px 18px 20px;
+  gap: 20px;
+}
+
+/* —— body 主体 · flex row（视觉左→右:忌 宜 flag 干支）—— */
+.talisman__body {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* —— 干支列（最右）—— */
+.talisman__gz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 44px;
+  color: var(--ink);
+  line-height: 1.2;
+  font-weight: 500;
+  padding: 4px 4px 0;
+  width: 54px;
+  flex-shrink: 0;
+}
+.talisman__gz > span { display: block; }
+
+/* —— flag 列 —— */
+.talisman__flag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+  gap: 10px;
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.talisman__flag-tag {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  color: var(--ink-faint);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  line-height: 1.4;
+  padding-bottom: 2px;
+}
+
+.talisman__flag-name {
+  font-family: var(--font-hand);
+  font-size: 28px;
+  color: var(--vermilion);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+/* —— 宜 / 忌列 —— */
+.talisman__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+  gap: 12px;
+  flex: 1;
+  min-width: 70px;
+}
+
+.talisman__lines {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 2px;
+}
+
+.talisman__line {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.6;
+  letter-spacing: 0.55em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  flex-shrink: 0;
+  width: 22px;
+  /* 移除 overflow: hidden 和 height 限制,让内容完整显示 */
+}
+
+.talisman__line--ji { color: var(--vermilion-deep); }
+
+/* —— 时辰行(独立块,不再 absolute)—— */
+.talisman__timerow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  border-top: 1px dashed rgba(133, 112, 92, 0.4);
+  border-bottom: 1px dashed rgba(133, 112, 92, 0.35);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.talisman__time-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  line-height: 1.7;
+}
+
+.talisman__time-item--ji .talisman__time-label,
+.talisman__time-item--ji .talisman__time-value {
+  color: var(--vermilion-deep);
+}
+
+.talisman__time-label {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.talisman__time-value {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.talisman__time-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(133, 112, 92, 0.4);
+  flex-shrink: 0;
+}
+
+/* —— 落款印(独立块,居中)—— */
+.talisman__seal-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 6px;
+}
+
+/* ============================================
+ * 小尺寸变体(签簿列表用)
+ * ============================================ */
+
+.talisman--small { --slip-w: 82px; }
+
+.talisman--small .talisman__paper {
+  padding: 16px 6px 10px;
+  gap: 8px;
+  border-width: 1px;
+  outline-width: 2px;
+}
+
+.talisman--small .talisman__holes { top: 5px; gap: 8px; }
+.talisman--small .talisman__hole { width: 3px; height: 3px; }
+
+.talisman--small .talisman__body {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.talisman--small .talisman__gz {
+  font-size: 20px;
+  padding: 0;
+  width: auto;
+  gap: 2px;
+  flex-direction: row;
+}
+
+.talisman--small .talisman__flag {
+  padding-top: 0;
+  gap: 0;
+  width: auto;
+}
+
+.talisman--small .talisman__flag-tag { display: none; }
+
+.talisman--small .talisman__flag-name {
+  font-size: 14px;
+  writing-mode: horizontal-tb;
+  padding: 0;
+}
+
+.talisman--small .talisman__col,
+.talisman--small .talisman__timerow { display: none; }
+
+.talisman--small .talisman__seal-slot { padding: 4px 0 0; }

@@ -1,0 +1,5 @@
+name = "yi-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# CORS 与 CDN 都在代码里处理

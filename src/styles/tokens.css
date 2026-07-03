@@ -1,0 +1,47 @@
+/* ============================================
+ * 设计 tokens · 宜 · v2 · 物件化重构
+ * 关键词：老纸、朱砂、麻绳、木刻、竖排
+ * ============================================ */
+
+:root {
+  /* —— 纸色系（背景）—— */
+  --paper: #EDE1C7;           /* 主底：老麻纸黄 */
+  --paper-deep: #E0D2B3;      /* 次层 */
+  --paper-fold: #C9B689;      /* 折痕/深纸 */
+  --paper-shadow: #A38F62;    /* 纸阴影色 */
+  --paper-edge: #B39A6C;      /* 签的纸边 */
+
+  /* —— 墨色系（文字/主图形）—— */
+  --ink: #1A1512;             /* 徽墨黑 */
+  --ink-soft: #45372E;        /* 中墨 */
+  --ink-faint: #85705C;       /* 淡墨 */
+  --ink-whisper: #B6A282;     /* 极淡墨 */
+
+  /* —— 朱砂系（强调/忌/印章）—— */
+  --vermilion: #A82920;       /* 朱砂正色（更深一档更贵）*/
+  --vermilion-deep: #7E1E17;  /* 深朱砂：印章外圈 */
+  --vermilion-light: #C4665A; /* 淡朱砂：hover */
+  --vermilion-ink: #8C2018;   /* 印泥色 */
+
+  /* —— 麻绳/木刻 —— */
+  --rope: #6E5537;            /* 麻绳暖棕 */
+  --rope-shadow: #3E2F1E;
+
+  /* —— 字体：霞鹜文楷 CDN 首选,系统字体降级 —— */
+  --font-serif: 'LXGW WenKai Screen', 'LXGW WenKai', 'Songti SC', 'STSong',
+                'Source Han Serif SC', 'Noto Serif CJK SC',
+                'SimSun', serif;
+  --font-hand: 'LXGW WenKai', 'LXGW WenKai Screen', 'STKaiti', 'Kaiti SC',
+               'KaiTi', 'STXingkai', serif;
+  --font-seal: 'LXGW WenKai', 'LXGW WenKai Screen', 'STZhongsong',
+               'STKaiti', 'FangSong', 'SimSun', serif;
+
+  /* —— 尺寸 —— */
+  --frame-max: 420px;
+  --slip-w: 300px;
+  --unit: 8px;
+
+  /* —— 动效曲线 —— */
+  --ease-paper: cubic-bezier(0.32, 0.72, 0.28, 1);
+  --ease-swing: cubic-bezier(0.4, 0.1, 0.3, 1);
+}
